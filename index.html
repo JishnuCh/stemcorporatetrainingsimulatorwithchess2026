@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axiom — Corporate STEM Training</title>
+  <meta name="description" content="A serious, game-driven learning platform for engineering, data, and quantitative skills." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="logo-mark"><span></span></div>
+        <div>
+          <div class="logo-word">Axiom</div>
+          <div class="logo-tag">Corporate STEM Training</div>
+        </div>
+      </div>
+
+      <h1>Welcome back.</h1>
+      <p class="auth-sub">Pick up where your team left off. Single sign-on or a personal handle — both keep your progress in sync.</p>
+
+      <div class="auth-form">
+        <label for="authName">Display name</label>
+        <input id="authName" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" />
+
+        <label for="authOrg">Organization</label>
+        <input id="authOrg" type="text" autocomplete="organization" placeholder="e.g. Northstar Health" />
+
+        <label for="authRole">Role</label>
+        <select id="authRole">
+          <option value="learner">Learner</option>
+          <option value="manager">Manager / Admin</option>
+        </select>
+
+        <button type="button" class="primary block" id="authSubmit">Continue</button>
+
+        <div class="auth-meta">
+          SSO providers:
+          <span class="sso-pill">Okta</span>
+          <span class="sso-pill">Azure AD</span>
+          <span class="sso-pill">Google</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar" id="topbar" hidden>
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-mark"><span></span></div>
+        <div>
+          <div class="logo-word">Axiom</div>
+          <div class="logo-tag">STEM Training</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="tablist">
+        <button type="button" class="nav-item active" data-route="home">
+          <span class="nav-icon" aria-hidden="true"></span>Dashboard
+        </button>
+        <button type="button" class="nav-item" data-route="tracks">
+          <span class="nav-icon" aria-hidden="true"></span>Learning Paths
+        </button>
+        <button type="button" class="nav-item" data-route="profile">
+          <span class="nav-icon" aria-hidden="true"></span>Skills
+        </button>
+        <button type="button" class="nav-item" data-route="team">
+          <span class="nav-icon" aria-hidden="true"></span>Team
+        </button>
+        <button type="button" class="nav-item" data-route="chess">
+          <span class="nav-icon" aria-hidden="true"></span>Chess
+        </button>
+        <button type="button" class="nav-item admin-only" data-route="admin" hidden>
+          <span class="nav-icon" aria-hidden="true"></span>Admin
+        </button>
+      </nav>
+
+      <div class="user-block">
+        <div class="streak-pill" id="streakPill" title="Daily streak">
+          <span class="streak-flame">●</span>
+          <span id="streakValue">0</span>
+        </div>
+
+        <div class="user-avatar" id="userAvatar">JL</div>
+        <button type="button" class="ghost compact" id="signOutBtn" title="Sign out">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="page" hidden>
+    <!-- Views render here -->
+  </main>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <!-- Lesson modal -->
+  <div class="modal-backdrop hidden" id="lessonModal">
+    <div class="modal lesson-modal" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+      <header class="modal-head">
+        <div>
+          <div class="modal-eyebrow" id="lessonTrack">Track</div>
+          <h2 id="lessonTitle">Lesson</h2>
+        </div>
+
+        <button type="button" class="ghost icon" id="closeLesson" title="Close" aria-label="Close lesson">
+          ✕
+        </button>
+      </header>
+
+      <div class="modal-body" id="lessonBody"></div>
+
+      <footer class="modal-foot">
+        <div class="lesson-progress">
+          <div class="bar">
+            <span id="lessonBar" style="width: 0%"></span>
+          </div>
+          <span id="lessonStep" class="muted">0 / 0</span>
+        </div>
+
+        <div class="lesson-controls">
+          <button type="button" class="ghost" id="lessonPrev">Back</button>
+          <button type="button" class="primary" id="lessonNext">Continue</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=3"></script>
+</body>
+</html>

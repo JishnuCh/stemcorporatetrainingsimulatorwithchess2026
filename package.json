@@ -1,0 +1,10 @@
+{
+  "name": "axiom-stem-training",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Corporate STEM training platform with XP, levels, and team analytics.",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^9.1.0"
+  }
+}
