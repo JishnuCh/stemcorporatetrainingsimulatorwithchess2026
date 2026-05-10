@@ -628,12 +628,12 @@ function makeUi(root) {
       if (side === "w" && diff > 0) {
         const tag = document.createElement("span");
         tag.className = "cap-adv";
-        tag.textContent = `+${Math.round(diff * 10) / 10}`;
+        tag.textContent = `+${Math.round(diff)}`;
         row.appendChild(tag);
       } else if (side === "b" && diff < 0) {
         const tag = document.createElement("span");
         tag.className = "cap-adv";
-        tag.textContent = `+${Math.round(-diff * 10) / 10}`;
+        tag.textContent = `+${Math.round(-diff)}`;
         row.appendChild(tag);
       }
     }
