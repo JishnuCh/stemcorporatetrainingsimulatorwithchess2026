@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Axiom — Corporate STEM Training</title>
-  <meta name="description" content="A serious, game-driven learning platform for engineering, data, and quantitative skills." />
+  <title>Axiom — Learn STEM, Play More</title>
+  <meta name="description" content="A playful, game-driven way to level up your engineering, data, and quant skills — with chess and Monopoly on the side." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,33 +20,30 @@
         <div class="logo-mark"><span></span></div>
         <div>
           <div class="logo-word">Axiom</div>
-          <div class="logo-tag">Corporate STEM Training</div>
+          <div class="logo-tag">Play &amp; Learn STEM</div>
         </div>
       </div>
 
-      <h1>Welcome back.</h1>
-      <p class="auth-sub">Pick up where your team left off. Single sign-on or a personal handle — both keep your progress in sync.</p>
+      <h1>Hey, welcome back 👋</h1>
+      <p class="auth-sub">Jump back into your tracks, beat your streak, or just play a round. Grab a handle and your progress follows you.</p>
 
       <div class="auth-form">
-        <label for="authName">Display name</label>
-        <input id="authName" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" />
+        <label for="authName">What should we call you?</label>
+        <input id="authName" type="text" autocomplete="name" placeholder="e.g. Jordan" />
 
-        <label for="authOrg">Organization</label>
-        <input id="authOrg" type="text" autocomplete="organization" placeholder="e.g. Northstar Health" />
+        <label for="authOrg">Crew or class <span class="muted">(optional)</span></label>
+        <input id="authOrg" type="text" autocomplete="organization" placeholder="e.g. The Study Buddies" />
 
-        <label for="authRole">Role</label>
+        <label for="authRole">I'm here to…</label>
         <select id="authRole">
-          <option value="learner">Learner</option>
-          <option value="manager">Manager / Admin</option>
+          <option value="learner">Learn &amp; play</option>
+          <option value="manager">Run a group</option>
         </select>
 
-        <button type="button" class="primary block" id="authSubmit">Continue</button>
+        <button type="button" class="primary block" id="authSubmit">Let's go</button>
 
         <div class="auth-meta">
-          SSO providers:
-          <span class="sso-pill">Okta</span>
-          <span class="sso-pill">Azure AD</span>
-          <span class="sso-pill">Google</span>
+          No passwords, no email — your handle is all you need.
         </div>
       </div>
     </div>
@@ -58,25 +55,34 @@
         <div class="logo-mark"><span></span></div>
         <div>
           <div class="logo-word">Axiom</div>
-          <div class="logo-tag">STEM Training</div>
+          <div class="logo-tag">Play &amp; Learn</div>
         </div>
       </div>
 
       <nav class="nav" role="tablist">
         <button type="button" class="nav-item active" data-route="home">
-          <span class="nav-icon" aria-hidden="true"></span>Dashboard
+          <span class="nav-icon" aria-hidden="true"></span>Home
         </button>
         <button type="button" class="nav-item" data-route="tracks">
-          <span class="nav-icon" aria-hidden="true"></span>Learning Paths
+          <span class="nav-icon" aria-hidden="true"></span>Learn
         </button>
         <button type="button" class="nav-item" data-route="profile">
-          <span class="nav-icon" aria-hidden="true"></span>Skills
+          <span class="nav-icon" aria-hidden="true"></span>My Skills
         </button>
         <button type="button" class="nav-item" data-route="team">
-          <span class="nav-icon" aria-hidden="true"></span>Team
+          <span class="nav-icon" aria-hidden="true"></span>Squad
         </button>
         <button type="button" class="nav-item" data-route="chess">
           <span class="nav-icon" aria-hidden="true"></span>Chess
+        </button>
+        <button type="button" class="nav-item" data-route="monopoly">
+          <span class="nav-icon" aria-hidden="true"></span>Monopoly
+        </button>
+        <button type="button" class="nav-item" data-route="tetris">
+          <span class="nav-icon" aria-hidden="true"></span>Tetris
+        </button>
+        <button type="button" class="nav-item" data-route="minecraft">
+          <span class="nav-icon" aria-hidden="true"></span>Minecraft
         </button>
         <button type="button" class="nav-item admin-only" data-route="admin" hidden>
           <span class="nav-icon" aria-hidden="true"></span>Admin
@@ -134,6 +140,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>

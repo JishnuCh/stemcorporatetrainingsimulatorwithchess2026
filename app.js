@@ -1,10 +1,13 @@
 // ============================================================
-//  Axiom — Corporate STEM Training
+//  Axiom — Play & Learn STEM
 //  Single-file SPA. Real curriculum, real gameplay, polished UX.
 // ============================================================
 
 import { TRACKS, RANKS, ACHIEVEMENTS, SEED_TEAM } from "./js/curriculum.js";
 import { renderChessView } from "./js/chess.js";
+import { renderMonopolyView } from "./js/monopoly.js";
+import { renderTetrisView } from "./js/tetris.js";
+import { renderMinecraftView } from "./js/minecraft.js?v=4";
 
 // ---------- Constants ----------
 const STORAGE_KEY = "axiom.user.v1";
@@ -204,8 +207,8 @@ function toast({ kind = "xp", title, sub, duration = 2600 }) {
 
 function celebrate() {
   const wrap = $("#confetti");
-  const colors = ["#7b8cff", "#5edc9e", "#f2a7ff", "#f5d27a", "#ff9f6b"];
-  const N = 80;
+  const colors = ["#9d5cff", "#2ff0b0", "#ff5fb0", "#ffd23f", "#38d4ff", "#ff9f43"];
+  const N = 120;
   for (let i = 0; i < N; i++) {
     const c = el("span", {});
     c.style.left = `${Math.random() * 100}%`;
@@ -278,6 +281,9 @@ async function render() {
     case "profile": view = renderProfile(); break;
     case "team": view = await renderTeam(); break;
     case "chess": view = renderChessView(); break;
+    case "monopoly": view = renderMonopolyView(); break;
+    case "tetris": view = renderTetrisView(); break;
+    case "minecraft": view = renderMinecraftView(); break;
     case "admin": view = await renderAdmin(); break;
     default: view = renderHome();
   }
@@ -372,25 +378,25 @@ function renderSummaryGrid(lvl, rank) {
       label: "Level",
       value: lvl.level,
       meta: `${rank.name}${rank.tier ? " " + rank.tier : ""}`,
-      accent: "#7b8cff",
+      accent: "#9d5cff",
     },
     {
       label: "Total XP",
       value: state.xp.toLocaleString(),
       meta: `${(lvl.next - state.xp).toLocaleString()} XP to L${lvl.level + 1}`,
-      accent: "#5edc9e",
+      accent: "#2ff0b0",
     },
     {
       label: "Streak",
       value: `${state.streak} day${state.streak === 1 ? "" : "s"}`,
       meta: state.streak >= 7 ? "Habit formed" : "Keep it going",
-      accent: "#ffba6b",
+      accent: "#ffd23f",
     },
     {
       label: "Lessons completed",
       value: `${totalCompleted}`,
       meta: `${state.totalChallenges} of ${totalChallenges} challenges`,
-      accent: "#f2a7ff",
+      accent: "#ff5fb0",
     },
   ];
 
@@ -965,10 +971,10 @@ function renderRadarSVG(skills) {
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   });
   const dataPoly = `<polygon points="${polyStr(dataPts)}"
-    fill="rgba(123,140,255,0.22)" stroke="#7b8cff" stroke-width="1.5"/>`;
+    fill="rgba(157,92,255,0.30)" stroke="#ff5fb0" stroke-width="2"/>`;
 
   const dots = dataPts.map(([x, y]) =>
-    `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#7b8cff"/>`).join("");
+    `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#38d4ff"/>`).join("");
 
   const labels = skills.map(([k], i) => {
     const a = (Math.PI * 2 * i) / N - Math.PI / 2;
@@ -1088,8 +1094,8 @@ async function renderAdmin() {
   const view = el("div", { class: "view" });
   view.appendChild(el("div", { class: "greeting" }, [
     el("div", {}, [
-      el("h1", { text: "Admin · Compliance & enablement" }),
-      el("p", { text: `${state.org} — track required learning across the org.` }),
+      el("h1", { text: "Group · Progress & playlists" }),
+      el("p", { text: `${state.org} — see how everyone's learning is coming along.` }),
     ]),
     el("div", { class: "btn-row" }, [
       el("button", { class: "secondary", onclick: () => exportCsv() }, ["Export CSV"]),
@@ -1111,10 +1117,10 @@ async function renderAdmin() {
   const activeStreaks = team.filter((u) => (u.streak || 0) >= 5).length;
 
   const kpis = [
-    { label: "Members tracked", value: team.length, accent: "#7b8cff" },
-    { label: "Average XP", value: avgXp.toLocaleString(), accent: "#5edc9e" },
-    { label: "Fully certified", value: `${fullyTrained}/${team.length}`, accent: "#f5d27a" },
-    { label: "Active streaks (5d+)", value: activeStreaks, accent: "#f2a7ff" },
+    { label: "Members tracked", value: team.length, accent: "#9d5cff" },
+    { label: "Average XP", value: avgXp.toLocaleString(), accent: "#2ff0b0" },
+    { label: "Fully certified", value: `${fullyTrained}/${team.length}`, accent: "#ffd23f" },
+    { label: "Active streaks (5d+)", value: activeStreaks, accent: "#ff5fb0" },
   ];
   view.appendChild(el("div", { class: "kpi-grid" },
     kpis.map((k) => el("div", { class: "stat-card", style: `--accent:${k.accent}` }, [
@@ -1192,7 +1198,7 @@ function pickNextLesson() {
 }
 
 function trackIconSVG(t) {
-  const stroke = t.accent || "#7b8cff";
+  const stroke = t.accent || "#9d5cff";
   switch (t.icon) {
     case "code":
       return `<svg viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`;
