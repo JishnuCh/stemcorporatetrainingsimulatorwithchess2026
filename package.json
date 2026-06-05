@@ -2,7 +2,7 @@
   "name": "axiom-stem-training",
   "private": true,
   "version": "1.0.0",
-  "description": "Corporate STEM training platform with XP, levels, and team analytics.",
+  "description": "A playful, game-driven way to learn STEM — with XP, streaks, and mini-games like chess and Monopoly.",
   "type": "module",
   "dependencies": {
     "@netlify/blobs": "^9.1.0"
